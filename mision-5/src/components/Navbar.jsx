@@ -6,7 +6,7 @@ import Boton from "./ui/Boton.jsx";
 /*
  * Navbar sticky con Flexbox (1D):
  * - En móvil (360px): muestra logo + botón de tema + botón de menú desplegable (cero scroll horizontal).
- * - A partir de md: (768px hacia arriba): despliega la lista de enlaces horizontal con md:flex.
+ * - A partir de md: (768px hacia arriba): muestra la navegación de escritorio (`hidden md:block`) con lista en flex.
  */
 export default function Navbar({ esOscuro, onAlternarTema }) {
 	const [menuAbierto, setMenuAbierto] = useState(false);
@@ -93,9 +93,9 @@ export default function Navbar({ esOscuro, onAlternarTema }) {
 						)}
 					</button>
 
-					{/* CTA visible desde sm: (640px) para mantener limpio el móvil de 360px */}
+					{/* CTA visible desde sm: (640px); apunta a #hero para subir arriba del todo */}
 					<Boton
-						href="#hero-demo"
+						href="#hero"
 						tamano="sm"
 						className="hidden sm:inline-flex"
 					>
@@ -157,7 +157,7 @@ export default function Navbar({ esOscuro, onAlternarTema }) {
 						))}
 						<li className="pt-2">
 							<Boton
-								href="#hero-demo"
+								href="#hero"
 								className="w-full"
 								onClick={() => setMenuAbierto(false)}
 							>

@@ -72,13 +72,14 @@ function IconoCaracteristica({ tipo }) {
  * - Móvil (0px+): 1 columna (`grid-cols-1`)
  * - Tablet (md: 768px+): 2 columnas (`md:grid-cols-2`)
  * - Escritorio (lg: 1024px+): 3 columnas (`lg:grid-cols-3`)
+ * - `scroll-mt-24` evita que la navbar sticky tape la sección al navegar con anclas.
  * - Usa `group` en cada tarjeta para coordinar microinteracciones con `group-hover:`.
  */
 export default function Caracteristicas() {
 	return (
 		<section
 			id="caracteristicas"
-			className="border-borde-claro bg-superficie/60 dark:border-borde-oscuro dark:bg-pizarra-card/40 border-y py-16 sm:py-20"
+			className="border-borde-claro bg-superficie/60 dark:border-borde-oscuro dark:bg-pizarra-card/40 scroll-mt-24 border-y py-16 sm:py-20"
 		>
 			<div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 				<div className="max-w-2xl">

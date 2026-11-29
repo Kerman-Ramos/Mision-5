@@ -8,12 +8,13 @@ import { cn } from "../utils/cn.js";
  * Bloque combinado de Métricas (con tabular-nums) y Ediciones/Planes:
  * - Métricas: Grid 1 -> 3 columnas desde sm: con cifras monoespaciadas proporcionalmente (`tabular-nums`).
  * - Planes: Grid 1 -> 3 columnas desde lg: con la tarjeta central destacada (`lg:scale-105`) sin romper la rejilla.
+ * - `scroll-mt-24` en #metricas y #planes asegura que los enlaces de la navbar no queden tapados por la cabecera sticky.
  */
 export default function MetricasYPlanes() {
 	return (
 		<section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
 			{/* Subbloque 1: Métricas verificables */}
-			<div id="metricas">
+			<div id="metricas" className="scroll-mt-24">
 				<div className="max-w-2xl">
 					<Badge variante="acento">Rendimiento y claridad</Badge>
 					<h2 className="font-display text-tinta dark:text-niebla mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -42,7 +43,7 @@ export default function MetricasYPlanes() {
 			</div>
 
 			{/* Subbloque 2: Ediciones / Planes con tarjeta destacada */}
-			<div id="planes" className="mt-20">
+			<div id="planes" className="mt-20 scroll-mt-24">
 				<div className="mx-auto max-w-2xl text-center">
 					<Badge variante="acento">Ediciones de Booble</Badge>
 					<h2 className="font-display text-tinta dark:text-niebla mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -112,7 +113,7 @@ export default function MetricasYPlanes() {
 
 							<div className="mt-8">
 								<Boton
-									href="#hero-demo"
+									href="#hero"
 									variante={plan.destacado ? "primario" : "secundario"}
 									className="w-full"
 								>

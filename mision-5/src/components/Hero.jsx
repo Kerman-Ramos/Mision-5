@@ -10,6 +10,7 @@ import { cn } from "../utils/cn.js";
  * Sección Hero con Grid 2D asimétrico (mobile-first):
  * - En móvil (sin prefijo): 1 columna (`grid-cols-1`), el texto aparece primero y la maqueta debajo.
  * - Desde lg: (1024px): 12 columnas (`lg:grid-cols-12`), 5 para la propuesta de valor y 7 para la interfaz simulada de Booble.
+ * - `scroll-mt-24` compensa la altura de la navbar sticky al navegar a #hero o #hero-demo.
  * - Aplica la animación de entrada de @theme respetando la preferencia del usuario (`motion-safe:` / `motion-reduce:`).
  */
 export default function Hero() {
@@ -50,7 +51,7 @@ export default function Hero() {
 	return (
 		<section
 			id="hero"
-			className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20 lg:pb-24"
+			className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-12 pb-16 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20 lg:pb-24"
 		>
 			{/* Grid 2D asimétrico: 1 columna en móvil -> 12 columnas (5 + 7) desde lg: */}
 			<div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -116,7 +117,7 @@ export default function Hero() {
 				{/* Columna derecha: maqueta visual interactiva de Booble (7 columnas en escritorio) */}
 				<div
 					id="hero-demo"
-					className="motion-safe:animate-entrada-suave motion-reduce:animate-none lg:col-span-7"
+					className="motion-safe:animate-entrada-suave motion-reduce:animate-none scroll-mt-24 lg:col-span-7"
 				>
 					<div className="rounded-card border-borde-claro bg-superficie dark:border-borde-oscuro dark:bg-pizarra-card overflow-hidden border shadow-xl dark:shadow-none">
 						{/* Barra superior de ventana simulada (Flex 1D) */}
@@ -221,7 +222,7 @@ export default function Hero() {
 											type="button"
 											onClick={() => seleccionarConsulta(indice)}
 											className={cn(
-												"cursor-pointer rounded-pill border px-3 py-1.5 text-xs font-semibold transition focus-visible:ring-3 focus-visible:outline-hidden",
+												"min-h-10 cursor-pointer rounded-pill border px-3 py-2 text-xs font-semibold transition focus-visible:ring-3 focus-visible:outline-hidden",
 												"focus-visible:ring-cobalto dark:focus-visible:ring-cian",
 												activa
 													? "border-cobalto bg-cobalto text-superficie dark:border-cian dark:bg-cian dark:text-pizarra"
