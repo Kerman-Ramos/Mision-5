@@ -48,11 +48,10 @@ npm install
 npm run dev
 ```
 
-Para compilar a producción y formatear el orden de clases con Prettier (configurado con tabs de tamaño 4):
+Para compilar a producción:
 
 ```bash
 npm run build
-npx prettier --write .
 ```
 
 ## Decisiones de diseño y arquitectura
@@ -67,15 +66,18 @@ npx prettier --write .
 ## Uso de IA
 
 ### Qué pediste
+
 Solicité la arquitectura completa y el código de la landing page comercial de mi buscador **Booble** para la Misión 5 («Pixel Perfect») en React + Vite + Tailwind CSS v4 (JavaScript), exigiendo: configuración estrictamente CSS-first en `@theme` con mi paleta exacta Cobalto/Cian, cero librerías externas no vistas en clase, cero valores arbitrarios `[...]` ni estilos en línea, integración de mis activos (`Logo.png`, `Casa_Icono.png`, `Pestaña.png`), modo oscuro persistente con contraste WCAG AA y el bonus de `@keyframes` en `@theme`.
 
 ### Qué cambiaste
+
 - Verifiqué visualmente la página en `360px`, `768px` y `1280px` comprobando que no hay scroll horizontal en la barra simulada del Hero ni en el escalado `lg:scale-105` del plan recomendado.
 - Audité con las DevTools el contraste en modo claro y modo oscuro, comprobando el comportamiento del icono `Casa_Icono.png` (`invert dark:invert-0`) y el texto `dark:text-pizarra` sobre `dark:bg-cian`.
 - Recorrí toda la landing exclusivamente con la tecla `Tab` para confirmar el orden del DOM y la visibilidad del anillo `focus-visible:ring-3` en cada botón y enlace.
 - Ejecuté `npx prettier --write .` con `prettier-plugin-tailwindcss` (indentación con tabs de tamaño 4) para garantizar un orden de clases uniforme en todos los archivos.
 
 ### Qué entiendes
+
 - **Mobile-first:** las clases sin prefijo aplican desde `0px`; prefijos como `md:` (`768px`) y `lg:` (`1024px`) abren tramos acumulativos «a partir de» donde el último en abrir manda sobre la misma propiedad.
 - **Por qué `@theme` frente a `[...]`:** los tokens declarados una vez en `@theme` generan utilidades y variables CSS nativas en `:root`, garantizando consistencia y cambios centralizados imposibles con valores arbitrarios repetidos.
 - **Flex vs. Grid:** uso `flex` cuando distribuyo elementos en un solo eje (navbar, toolbar de historial) y `grid` cuando el contenedor impone una estructura bidimensional de columnas y filas alineadas.
@@ -85,14 +87,14 @@ Solicité la arquitectura completa y el código de la landing page comercial de 
 ## Plan de commits sugerido (6 commits limpios)
 
 1. `chore: configurar proyecto Vite + React con Tailwind CSS v4 y Prettier`
-   *(Incluye `vite.config.js`, `.prettierrc`, `index.html` con favicon y dependencias).*
+   _(Incluye `vite.config.js`, `.prettierrc`, `index.html` con favicon y dependencias)._
 2. `style: definir sistema de diseño cobalto/cian, modo oscuro y @keyframes en @theme`
-   *(Incluye `src/index.css` completo).*
+   _(Incluye `src/index.css` completo)._
 3. `feat: crear helper cn() y primitivas UI reutilizables (Boton, Card, Badge)`
-   *(Incluye `src/utils/cn.js` y `src/components/ui/*`).*
+   _(Incluye `src/utils/cn.js` y `src/components/ui/*`)._
 4. `feat: implementar Navbar sticky con selector de modo oscuro persistente y Hero interactivo`
-   *(Incluye `src/App.jsx`, `src/data/contenidoBooble.js`, `Navbar.jsx` y `Hero.jsx`).*
+   _(Incluye `src/App.jsx`, `src/data/contenidoBooble.js`, `Navbar.jsx` y `Hero.jsx`)._
 5. `feat: añadir secciones de características, métricas con tabular-nums, ediciones y footer`
-   *(Incluye `Caracteristicas.jsx`, `MetricasYPlanes.jsx` y `Footer.jsx`).*
+   _(Incluye `Caracteristicas.jsx`, `MetricasYPlanes.jsx` y `Footer.jsx`)._
 6. `docs: documentar arquitectura, accesibilidad y sección Uso de IA en README`
-   *(Incluye `README.md` y formateo final con Prettier).*
+   _(Incluye `README.md` y formateo final con Prettier)._
