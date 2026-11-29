@@ -76,7 +76,6 @@ Utilicé la IA como apoyo puntual durante el desarrollo para:
 
 ### Qué cambiaste
 
-- Descarté la carga externa de Google Fonts sugerida inicialmente y dejé únicamente pilas de fuentes nativas del sistema en `@theme` para evitar peticiones externas y ceñirme al temario.
 - Ajusté los enlaces de la navbar (`#hero`) y añadí `scroll-mt-24` en las secciones para que el scroll se detenga limpio debajo de la cabecera fija.
 - Cambié el salto del grid de métricas de `sm:grid-cols-3` a `md:grid-cols-3` y añadí `flex-wrap` en las cabeceras de tarjetas y botones del Hero tras comprobar en DevTools que en `640px` los badges se salían del borde.
 - Ajusté manualmente los textos, los datos reales de Booble (Misión 3), la integración de los activos propios (`Logo.png`, `Casa_Icono.png`, `Pestaña.png`) y la accesibilidad por teclado (`focus-visible:ring-3`, `size-11`, `aria-label`).
