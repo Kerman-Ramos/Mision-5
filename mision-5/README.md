@@ -68,16 +68,23 @@ npm run build
 
 ### Qué pediste
 
-Solicité la arquitectura completa y el código de la landing page comercial de mi buscador **Booble** para la Misión 5 («Pixel Perfect») en React + Vite + Tailwind CSS v4 (JavaScript), exigiendo: configuración estrictamente CSS-first en `@theme` con mi paleta exacta Cobalto/Cian, cero librerías externas no vistas en clase, cero valores arbitrarios `[...]` ni estilos en línea, integración de mis activos (`Logo.png`, `Casa_Icono.png`, `Pestaña.png`), modo oscuro persistente con contraste WCAG AA y el bonus de `@keyframes` en `@theme`.
+Utilicé la IA como apoyo puntual durante el desarrollo para:
+
+- Verificar la sintaxis correcta de Tailwind CSS v4 en `src/index.css` (`@custom-variant dark`, registro de `@keyframes` dentro de `@theme` y extensión de `tailwind-merge` con `extendTailwindMerge` para los radios propios `rounded-card` y `rounded-pill`).
+- Consultar la causa de dos problemas concretos de maquetación: el solapamiento de la navbar `sticky` al navegar con anclas internas (`#hero`, `#caracteristicas`, `#metricas`, `#planes`) y el desbordamiento horizontal de los badges en las tarjetas de métricas en anchos intermedios (`640px`).
+- Revisar el contraste WCAG AA de la paleta Cobalto/Cian en modo oscuro y comprobar que no quedara deuda técnica (valores arbitrarios `[...]` o clases en conflicto).
 
 ### Qué cambiaste
 
-- Eliminé los enlaces externos de Google Fonts en `index.html` y redefiní `--font-display` y `--font-sans` en `@theme` usando únicamente pilas de fuentes nativas del sistema para evitar peticiones externas.
-- Corregí el desplazamiento de los enlaces internos bajo la navbar `sticky` añadiendo `scroll-mt-24` en las secciones y apuntando el botón «Probar Booble» a `#hero` para volver al inicio exacto de la página.
-- Al probar anchos intermedios (`640px`), detecté que los badges de la sección de métricas se salían de las tarjetas en 3 columnas estrechas; lo corregí cambiando el salto a `md:grid-cols-3`, reorganizando la jerarquía interna con `flex-wrap` y añadiendo `flex-wrap` defensivo en las cabeceras de tarjetas y botones del Hero.
-- Audité visualmente `360px`, `768px` y `1280px`, comprobé con DevTools el contraste en claro y oscuro (incluido `invert dark:invert-0` en `Casa_Icono.png`) y recorrí toda la página con `Tab` para verificar el anillo `focus-visible:ring-3` y la altura táctil de los controles.
+- Descarté la carga externa de Google Fonts sugerida inicialmente y dejé únicamente pilas de fuentes nativas del sistema en `@theme` para evitar peticiones externas y ceñirme al temario.
+- Ajusté los enlaces de la navbar (`#hero`) y añadí `scroll-mt-24` en las secciones para que el scroll se detenga limpio debajo de la cabecera fija.
+- Cambié el salto del grid de métricas de `sm:grid-cols-3` a `md:grid-cols-3` y añadí `flex-wrap` en las cabeceras de tarjetas y botones del Hero tras comprobar en DevTools que en `640px` los badges se salían del borde.
+- Ajusté manualmente los textos, los datos reales de Booble (Misión 3), la integración de los activos propios (`Logo.png`, `Casa_Icono.png`, `Pestaña.png`) y la accesibilidad por teclado (`focus-visible:ring-3`, `size-11`, `aria-label`).
 
 ### Qué entiendes
 
 - **Mobile-first:** las clases sin prefijo aplican desde `0px`; prefijos como `md:` (`768px`) y `lg:` (`1024px`) abren tramos acumulativos «a partir de» donde el último en abrir manda sobre la misma propiedad.
-- **Por qué `@theme` frente a `[...]`:** los tokens declarados una vez en `@theme` generan utilidades y variables CSS
+- **Por qué `@theme` frente a `[...]`:** los tokens declarados una vez en `@theme` generan utilidades y variables CSS nativas en `:root`, garantizando consistencia y cambios centralizados imposibles con valores arbitrarios repetidos.
+- **Flex vs. Grid:** uso `flex` cuando distribuyo elementos en un solo eje (navbar, toolbar de historial) y `grid` cuando el contenedor impone una estructura bidimensional de columnas y filas alineadas.
+- **Reutilización y `cn()`:** en React encapsulo patrones repetidos en componentes en lugar de abusar de `@apply`, y uso `tailwind-merge` extendido con mis tokens para que sobrescribir `className` por props no deje utilidades en conflicto.
+- **Accesibilidad real:** el modo oscuro se audita aparte porque cambia ambos términos del ratio de contraste; además, los iconos sin texto llevan `aria-label`, los botones táctiles miden al menos `44×44 px` (`size-11`), el foco usa `focus-visible:` y las animaciones respetan `prefers-reduced-motion`.
