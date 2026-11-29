@@ -6,9 +6,11 @@ import { cn } from "../utils/cn.js";
 
 /*
  * Bloque combinado de Métricas (con tabular-nums) y Ediciones/Planes:
- * - Métricas: Grid 1 -> 3 columnas desde sm: con cifras monoespaciadas proporcionalmente (`tabular-nums`).
- * - Planes: Grid 1 -> 3 columnas desde lg: con la tarjeta central destacada (`lg:scale-105`) sin romper la rejilla.
- * - `scroll-mt-24` en #metricas y #planes asegura que los enlaces de la navbar no queden tapados por la cabecera sticky.
+ * - Métricas: Grid 1 columna hasta tablet y 3 columnas desde md: (768px), evitando
+ *   comprimir las 3 tarjetas en 640px. La fila inferior usa `flex-wrap` para que
+ *   el badge nunca se salga del borde en ningún ancho.
+ * - Planes: Grid 1 -> 3 columnas desde lg: con la tarjeta central destacada (`lg:scale-105`).
+ * - `scroll-mt-24` en #metricas y #planes evita que la navbar sticky tape el inicio de cada bloque.
  */
 export default function MetricasYPlanes() {
 	return (
@@ -22,21 +24,23 @@ export default function MetricasYPlanes() {
 					</h2>
 				</div>
 
-				<div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
+				{/* 1 columna en móvil/sm para evitar aplastamiento; 3 columnas desde md: (768px) */}
+				<div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
 					{METRICAS.map((metrica) => (
 						<Card key={metrica.id} className="flex flex-col justify-between">
-							<div className="flex items-center justify-between gap-2">
-								<span className="text-tinta-suave dark:text-niebla-suave text-sm font-medium">
-									{metrica.etiqueta}
-								</span>
-								{/* Nunca comunicamos solo con color: incluimos el texto/signo en el Badge */}
-								<Badge variante="acento" className="shrink-0">
-									{metrica.variacion}
-								</Badge>
+							{/* La etiqueta ocupa el 100% del ancho de la tarjeta: lectura limpia */}
+							<span className="text-tinta-suave dark:text-niebla-suave text-sm font-medium">
+								{metrica.etiqueta}
+							</span>
+
+							{/* Cifra + badge con flex-wrap: en escritorio van en línea; si falta espacio, el badge baja sin desbordar */}
+							<div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+								<p className="font-display text-cobalto dark:text-cian text-4xl font-bold tracking-tight tabular-nums">
+									{metrica.cifra}
+								</p>
+								{/* Nunca comunicamos solo con color: incluimos texto/signo en el Badge */}
+								<Badge variante="acento">{metrica.variacion}</Badge>
 							</div>
-							<p className="font-display text-cobalto dark:text-cian mt-4 text-4xl font-bold tracking-tight tabular-nums">
-								{metrica.cifra}
-							</p>
 						</Card>
 					))}
 				</div>
@@ -71,7 +75,8 @@ export default function MetricasYPlanes() {
 							)}
 						>
 							<div>
-								<div className="flex items-center justify-between gap-2">
+								{/* flex-wrap protege título + badge contra choques en 360px y 1024px */}
+								<div className="flex flex-wrap items-center justify-between gap-2">
 									<h3 className="font-display text-tinta dark:text-niebla text-xl font-bold">
 										{plan.nombre}
 									</h3>

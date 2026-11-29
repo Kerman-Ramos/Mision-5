@@ -102,8 +102,8 @@ export default function Caracteristicas() {
 							className="group hover:border-cobalto dark:hover:border-cian flex flex-col justify-between hover:shadow-md dark:hover:shadow-none"
 						>
 							<div>
-								{/* Cabecera interna de la tarjeta en Flex 1D */}
-								<div className="flex items-center justify-between gap-3">
+								{/* Cabecera interna en Flex 1D con wrap defensivo */}
+								<div className="flex flex-wrap items-center justify-between gap-3">
 									<div className="bg-cobalto/10 text-cobalto group-hover:bg-cobalto group-hover:text-superficie dark:bg-cian/10 dark:text-cian dark:group-hover:bg-cian dark:group-hover:text-pizarra inline-flex size-11 items-center justify-center rounded-xl transition-colors duration-200">
 										<IconoCaracteristica tipo={item.icono} />
 									</div>

@@ -61,7 +61,7 @@ export default function Hero() {
 						Conectado a Wikipedia · 0 anuncios
 					</Badge>
 
-					<h1 className="font-display text-tinta dark:text-niebla text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
+					<h1 className="font-display text-tinta dark:text-niebla text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
 						Conocimiento al instante,{" "}
 						<span className="text-cobalto dark:text-cian">
 							sin ruido ni rastreadores.
@@ -78,8 +78,8 @@ export default function Hero() {
 						historial propio y extractos limpios de Wikipedia.
 					</p>
 
-					{/* Grupo de CTAs en Flexbox 1D: apilados en móvil, en fila desde sm: */}
-					<div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+					{/* Grupo de CTAs en Flexbox 1D: apilados en móvil, en fila con wrap desde sm: */}
+					<div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
 						<Boton href="#hero-demo" tamano="lg">
 							Explorar interfaz
 						</Boton>
@@ -120,8 +120,8 @@ export default function Hero() {
 					className="motion-safe:animate-entrada-suave motion-reduce:animate-none scroll-mt-24 lg:col-span-7"
 				>
 					<div className="rounded-card border-borde-claro bg-superficie dark:border-borde-oscuro dark:bg-pizarra-card overflow-hidden border shadow-xl dark:shadow-none">
-						{/* Barra superior de ventana simulada (Flex 1D) */}
-						<div className="border-borde-claro bg-papel dark:border-borde-oscuro dark:bg-pizarra flex items-center justify-between gap-3 border-b px-4 py-3">
+						{/* Barra superior de ventana simulada (Flex 1D con wrap defensivo para 360px) */}
+						<div className="border-borde-claro bg-papel dark:border-borde-oscuro dark:bg-pizarra flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
 							<div className="flex items-center gap-2" aria-hidden="true">
 								<span className="bg-borde-claro dark:bg-borde-oscuro size-3 rounded-full" />
 								<span className="bg-borde-claro dark:bg-borde-oscuro size-3 rounded-full" />
@@ -135,7 +135,7 @@ export default function Hero() {
 							/>
 
 							<Badge variante="neutro" className="tabular-nums">
-								{cacheRefrescada ? "Caché actualizada" : consultaActiva.latencia}
+								{cacheRefrescada ? "Actualizada" : consultaActiva.latencia}
 							</Badge>
 						</div>
 
