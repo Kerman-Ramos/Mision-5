@@ -32,9 +32,16 @@
 	--color-cian-hover: #67e8f9;
 	--color-borde-oscuro: #1e293b;
 
-	/* Tipografías del sistema (generan font-display y font-sans) */
-	--font-display: "Space Grotesk", system-ui, sans-serif;
-	--font-sans: "Inter", system-ui, sans-serif;
+	/*
+	 * Tipografías del sistema (cero peticiones externas):
+	 * Usan la fuente nativa del sistema operativo del usuario para carga instantánea.
+	 * Mantener ambos tokens (font-display y font-sans) separa semánticamente titulares
+	 * de cuerpo y delega la jerarquía en pesos (font-bold) y tracking-tight.
+	 */
+	--font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+		sans-serif;
+	--font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+		sans-serif;
 
 	/* Radios propios del sistema (generan rounded-card y rounded-pill) */
 	--radius-card: 1rem;
