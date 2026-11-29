@@ -1,13 +1,30 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mision-5</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="es" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta
+			name="description"
+			content="Booble: el buscador web y explorador de conocimiento ultrarrápido conectado a Wikipedia, con caché local en 0 ms y cero anuncios."
+		/>
+
+		<!-- Favicon servido desde /public/Pestaña.png -->
+		<link rel="icon" type="image/png" href="/Pestaña.png" />
+
+		<!-- Tipografías que alimentan --font-display y --font-sans en @theme -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<title>Booble — Buscador ultrarrápido y explorador de conocimiento</title>
+	</head>
+	<body
+		class="bg-papel text-tinta dark:bg-pizarra dark:text-niebla font-sans antialiased transition-colors duration-300"
+	>
+		<div id="root"></div>
+		<script type="module" src="/src/main.jsx"></script>
+	</body>
 </html>
