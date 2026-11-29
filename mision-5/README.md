@@ -1,6 +1,6 @@
 # Booble — Landing Page Oficial (Misión 5 «Pixel Perfect»)
 
-Landing page comercial de **Booble**, el buscador web y explorador de conocimiento ultrarrápido conectado a Wikipedia desarrollado en la Misión 3. Maquetada íntegramente con **React 19 + Vite** y **Tailwind CSS v4 (CSS-first)** sin CSS paralelo ni valores arbitrarios.
+Landing page comercial de **Booble**, el buscador web y explorador de conocimiento ultrarrápido conectado a Wikipedia desarrollado en la Misión 3. Maquetada íntegramente con **React 19 + Vite** y **Tailwind CSS v4 (CSS-first)** sin CSS paralelo, sin peticiones externas de fuentes y sin valores arbitrarios.
 
 ## Características del producto presentadas
 
@@ -13,8 +13,9 @@ Landing page comercial de **Booble**, el buscador web y explorador de conocimien
 
 ```text
 booble-landing/
-├── .prettierrc
+├── README.md
 ├── index.html
+├── package.json
 ├── vite.config.js
 ├── public/
 │   └── Pestaña.png
@@ -57,7 +58,7 @@ npm run build
 ## Decisiones de diseño y arquitectura
 
 - **Tailwind CSS v4 CSS-first:** toda la configuración vive en `src/index.css` mediante `@import "tailwindcss";`, `@custom-variant dark (&:where(.dark, .dark *));` y `@theme`. No existe `tailwind.config.js` ni directivas heredadas de v3.
-- **Sistema de diseño coherente y accesible (WCAG AA):** tokens extraídos de `Logo.png` (Cobalto `#1d4ed8` sobre papel en claro; Cian `#22d3ee` sobre pizarra `#090d16` en oscuro). Los botones primarios en oscuro usan `dark:bg-cian dark:text-pizarra` (`11.0:1`) para mantener contraste AAA.
+- **Sistema de diseño coherente y accesible (WCAG AA):** tokens extraídos de `Logo.png` (Cobalto `#1d4ed8` sobre papel en claro; Cian `#22d3ee` sobre pizarra `#090d16` en oscuro) y pilas tipográficas nativas del sistema sin peticiones externas. Los botones primarios en oscuro usan `dark:bg-cian dark:text-pizarra` (`11.0:1`) para mantener contraste AAA.
 - **Flexbox vs. Grid:** Flexbox en layouts 1D (navbar sticky, CTAs del Hero, barra de controles de historial) y Grid en estructuras 2D (Hero asimétrico, rejilla de características `1→2→3`, métricas con `tabular-nums`, planes con tarjeta destacada `lg:scale-105` y footer multicolumna).
 - **Reutilización segura:** primitivas `<Boton>`, `<Card>` y `<Badge>` combinadas con `cn()` (`clsx` + `extendTailwindMerge` registrando `rounded-card` y `rounded-pill`).
 - **Bonus de animación accesible:** `@keyframes entrada-suave` registrado en `@theme` como `--animate-entrada-suave` y aplicado con `motion-safe:` + `motion-reduce:animate-none`.
@@ -71,30 +72,12 @@ Solicité la arquitectura completa y el código de la landing page comercial de 
 
 ### Qué cambiaste
 
-- Verifiqué visualmente la página en `360px`, `768px` y `1280px` comprobando que no hay scroll horizontal en la barra simulada del Hero ni en el escalado `lg:scale-105` del plan recomendado.
-- Audité con las DevTools el contraste en modo claro y modo oscuro, comprobando el comportamiento del icono `Casa_Icono.png` (`invert dark:invert-0`) y el texto `dark:text-pizarra` sobre `dark:bg-cian`.
-- Recorrí toda la landing exclusivamente con la tecla `Tab` para confirmar el orden del DOM y la visibilidad del anillo `focus-visible:ring-3` en cada botón y enlace.
-- Ejecuté `npx prettier --write .` con `prettier-plugin-tailwindcss` (indentación con tabs de tamaño 4) para garantizar un orden de clases uniforme en todos los archivos.
+- Eliminé los enlaces externos de Google Fonts en `index.html` y redefiní `--font-display` y `--font-sans` en `@theme` usando únicamente pilas de fuentes nativas del sistema para evitar peticiones externas.
+- Corregí el desplazamiento de los enlaces internos bajo la navbar `sticky` añadiendo `scroll-mt-24` en las secciones y apuntando el botón «Probar Booble» a `#hero` para volver al inicio exacto de la página.
+- Al probar anchos intermedios (`640px`), detecté que los badges de la sección de métricas se salían de las tarjetas en 3 columnas estrechas; lo corregí cambiando el salto a `md:grid-cols-3`, reorganizando la jerarquía interna con `flex-wrap` y añadiendo `flex-wrap` defensivo en las cabeceras de tarjetas y botones del Hero.
+- Audité visualmente `360px`, `768px` y `1280px`, comprobé con DevTools el contraste en claro y oscuro (incluido `invert dark:invert-0` en `Casa_Icono.png`) y recorrí toda la página con `Tab` para verificar el anillo `focus-visible:ring-3` y la altura táctil de los controles.
 
 ### Qué entiendes
 
 - **Mobile-first:** las clases sin prefijo aplican desde `0px`; prefijos como `md:` (`768px`) y `lg:` (`1024px`) abren tramos acumulativos «a partir de» donde el último en abrir manda sobre la misma propiedad.
-- **Por qué `@theme` frente a `[...]`:** los tokens declarados una vez en `@theme` generan utilidades y variables CSS nativas en `:root`, garantizando consistencia y cambios centralizados imposibles con valores arbitrarios repetidos.
-- **Flex vs. Grid:** uso `flex` cuando distribuyo elementos en un solo eje (navbar, toolbar de historial) y `grid` cuando el contenedor impone una estructura bidimensional de columnas y filas alineadas.
-- **Reutilización y `cn()`:** en React encapsulo patrones repetidos en componentes en lugar de abusar de `@apply`, y uso `tailwind-merge` extendido con mis tokens para que sobrescribir `className` por props no deje utilidades en conflicto.
-- **Accesibilidad real:** el modo oscuro se audita aparte porque cambia ambos términos del ratio de contraste; además, los iconos sin texto llevan `aria-label`, los botones táctiles miden al menos `44×44 px` (`size-11`), el foco usa `focus-visible:` y las animaciones respetan `prefers-reduced-motion`.
-
-## Plan de commits sugerido (6 commits limpios)
-
-1. `chore: configurar proyecto Vite + React con Tailwind CSS v4 y Prettier`
-   _(Incluye `vite.config.js`, `.prettierrc`, `index.html` con favicon y dependencias)._
-2. `style: definir sistema de diseño cobalto/cian, modo oscuro y @keyframes en @theme`
-   _(Incluye `src/index.css` completo)._
-3. `feat: crear helper cn() y primitivas UI reutilizables (Boton, Card, Badge)`
-   _(Incluye `src/utils/cn.js` y `src/components/ui/*`)._
-4. `feat: implementar Navbar sticky con selector de modo oscuro persistente y Hero interactivo`
-   _(Incluye `src/App.jsx`, `src/data/contenidoBooble.js`, `Navbar.jsx` y `Hero.jsx`)._
-5. `feat: añadir secciones de características, métricas con tabular-nums, ediciones y footer`
-   _(Incluye `Caracteristicas.jsx`, `MetricasYPlanes.jsx` y `Footer.jsx`)._
-6. `docs: documentar arquitectura, accesibilidad y sección Uso de IA en README`
-   _(Incluye `README.md` y formateo final con Prettier)._
+- **Por qué `@theme` frente a `[...]`:** los tokens declarados una vez en `@theme` generan utilidades y variables CSS
